@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build & TypeScript artifacts
+dist/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment secrets (keep .env.example)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Logs & runtime temp files
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+tmp/
+
+# OS & editor files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build & TypeScript artifacts
+dist/
+coverage/
+*.tsbuildinfo
+
+# Environment secrets (keep .env.example)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Logs & scratch media
+logs/
+*.log
+tmp/

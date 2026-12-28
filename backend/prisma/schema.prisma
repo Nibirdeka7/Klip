@@ -1,0 +1,217 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum VideoStatus {
+  created
+  uploading
+  uploaded
+  probing
+  processing
+  ready
+  failed
+  canceled
+
+  @@map("video_status")
+}
+
+enum RenditionStatus {
+  pending
+  transcoding
+  transcoded
+  packaged
+  failed
+
+  @@map("rendition_status")
+}
+
+enum AssetKind {
+  poster
+  thumbnail
+  sprite
+  sprite_vtt
+
+  @@map("asset_kind")
+}
+
+enum WebhookDeliveryStatus {
+  pending
+  delivered
+  failed
+
+  @@map("webhook_delivery_status")
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  passwordHash String    @map("password_hash")
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt    DateTime  @updatedAt @map("updated_at") @db.Timestamptz()
+
+  sessions Session[]
+  apiKeys  ApiKey[]
+  videos   Video[]
+  webhooks Webhook[]
+
+  @@map("users")
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    String   @map("user_id")
+  expiresAt DateTime @map("expires_at") @db.Timestamptz()
+  ipAddress String?  @map("ip_address")
+  userAgent String?  @map("user_agent")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model ApiKey {
+  id         String    @id @default(uuid())
+  userId     String    @map("user_id")
+  name       String
+  prefix     String
+  hash       String    @unique
+  lastUsedAt DateTime? @map("last_used_at") @db.Timestamptz()
+  revokedAt  DateTime? @map("revoked_at") @db.Timestamptz()
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz()
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("api_keys")
+}
+
+model Video {
+  id                String      @id @default(uuid())
+  userId            String      @map("user_id")
+  title             String
+  status            VideoStatus @default(created)
+  progress          Int         @default(0)
+  error             String?
+  sourceKey         String?     @map("source_key")
+  sourceSizeBytes   BigInt?     @map("source_size_bytes")
+  sourceContentType String?     @map("source_content_type")
+  uploadId          String?     @map("upload_id")
+  durationMs        Int?        @map("duration_ms")
+  width             Int?
+  height            Int?
+  fps               Float?
+  videoCodec        String?     @map("video_codec")
+  audioCodec        String?     @map("audio_codec")
+  hasAudio          Boolean?    @map("has_audio")
+  createdAt         DateTime    @default(now()) @map("created_at") @db.Timestamptz()
+  uploadedAt        DateTime?   @map("uploaded_at") @db.Timestamptz()
+  readyAt           DateTime?   @map("ready_at") @db.Timestamptz()
+
+  user              User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  renditions        Rendition[]
+  assets            Asset[]
+  events            VideoEvent[]
+  webhookDeliveries WebhookDelivery[]
+
+  @@index([userId, createdAt])
+  @@index([status])
+  @@map("videos")
+}
+
+model Rendition {
+  id               String          @id @default(uuid())
+  videoId          String          @map("video_id")
+  name             String
+  width            Int
+  height           Int
+  videoBitrateKbps Int             @map("video_bitrate_kbps")
+  audioBitrateKbps Int             @map("audio_bitrate_kbps")
+  status           RenditionStatus @default(pending)
+  progress         Int             @default(0)
+  mp4Key           String?         @map("mp4_key")
+  playlistKey      String?         @map("playlist_key")
+  sizeBytes        BigInt?         @map("size_bytes")
+  encodeMs         Int?            @map("encode_ms")
+  createdAt        DateTime        @default(now()) @map("created_at") @db.Timestamptz()
+
+  video Video @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@unique([videoId, name])
+  @@map("renditions")
+}
+
+model Asset {
+  id          String    @id @default(uuid())
+  videoId     String    @map("video_id")
+  kind        AssetKind
+  key         String    @unique
+  contentType String    @map("content_type")
+  width       Int?
+  height      Int?
+  sizeBytes   BigInt?   @map("size_bytes")
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz()
+
+  video Video @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@index([videoId])
+  @@map("assets")
+}
+
+model VideoEvent {
+  id        String   @id @default(uuid())
+  videoId   String   @map("video_id")
+  stage     String
+  message   String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
+
+  video Video @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@index([videoId, createdAt])
+  @@map("video_events")
+}
+
+model Webhook {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  url       String
+  secret    String
+  events    String[]
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
+
+  user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  deliveries WebhookDelivery[]
+
+  @@index([userId])
+  @@map("webhooks")
+}
+
+model WebhookDelivery {
+  id             String                @id @default(uuid())
+  webhookId      String                @map("webhook_id")
+  videoId        String?               @map("video_id")
+  event          String
+  payload        Json
+  status         WebhookDeliveryStatus @default(pending)
+  attempts       Int                   @default(0)
+  lastStatusCode Int?                  @map("last_status_code")
+  lastError      String?               @map("last_error")
+  deliveredAt    DateTime?             @map("delivered_at") @db.Timestamptz()
+  createdAt      DateTime              @default(now()) @map("created_at") @db.Timestamptz()
+
+  webhook Webhook @relation(fields: [webhookId], references: [id], onDelete: Cascade)
+  video   Video?  @relation(fields: [videoId], references: [id], onDelete: SetNull)
+
+  @@unique([webhookId, videoId, event])
+  @@index([webhookId, createdAt])
+  @@map("webhook_deliveries")
+}

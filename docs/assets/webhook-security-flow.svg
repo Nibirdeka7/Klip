@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#52525B"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#FBBF24"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#F87171"/>
+    </marker>
+  </defs>
+
+  <rect x="8" y="8" width="1184" height="604" rx="16" fill="#09090B" stroke="#27272A" stroke-width="1"/>
+
+  <text x="48" y="52" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600" letter-spacing="0.04em">KLIP · WEBHOOK SECURITY &amp; DELIVERY FLOW</text>
+  <text x="48" y="74" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5">Idempotent fan-out, dual-phase SSRF blocking, HMAC-SHA256 signing, and 8-attempt exponential backoff delivery</text>
+
+  <!-- Step 1: Event Trigger & Fan-out -->
+  <rect x="48" y="130" width="228" height="170" rx="10" fill="#1A1A20" stroke="#52525B" stroke-width="1"/>
+  <text x="66" y="158" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">1. FAN-OUT (notify)</text>
+  <text x="66" y="182" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">fanOut() in notify.ts</text>
+  <text x="66" y="204" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Events: video.uploaded,</text>
+  <text x="66" y="222" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">processing, ready, failed</text>
+  <rect x="66" y="238" width="192" height="44" rx="6" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="76" y="256" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">createDeliveries()</text>
+  <text x="76" y="272" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">skipDuplicates: true</text>
+
+  <!-- Step 2: SSRF Protection -->
+  <rect x="336" y="130" width="248" height="170" rx="10" fill="#141418" stroke="#2E2E36" stroke-width="1"/>
+  <text x="354" y="158" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">2. SSRF GUARD (ssrf.ts)</text>
+  <text x="354" y="182" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">Pre-flight + Connect</text>
+  <text x="354" y="204" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">assertPublicUrl() resolves</text>
+  <text x="354" y="222" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">DNS; guardedLookup() blocks</text>
+  <text x="354" y="240" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">rebinding at socket connect</text>
+  <rect x="354" y="256" width="212" height="26" rx="5" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="364" y="273" fill="#F87171" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Blocks 10/8, 127/8, 169.254/16</text>
+
+  <!-- Step 3: HMAC Signing -->
+  <rect x="644" y="130" width="248" height="170" rx="10" fill="#141418" stroke="#2E2E36" stroke-width="1"/>
+  <text x="662" y="158" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">3. SIGN (signature.ts)</text>
+  <text x="662" y="182" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">HMAC-SHA256 Headers</text>
+  <rect x="662" y="198" width="212" height="24" rx="5" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="672" y="214" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Klip-Signature: t=...,v1=...</text>
+  <rect x="662" y="228" width="212" height="24" rx="5" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="672" y="244" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Klip-Event &amp; Klip-Delivery</text>
+  <rect x="662" y="258" width="212" height="24" rx="5" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="672" y="274" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">User-Agent: Klip-Webhooks/1.0</text>
+
+  <!-- Step 4: HTTP Delivery -->
+  <rect x="952" y="130" width="200" height="170" rx="10" fill="#1A1A20" stroke="#52525B" stroke-width="1"/>
+  <text x="970" y="158" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">4. POST (deliver)</text>
+  <text x="970" y="182" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">postJson()</text>
+  <text x="970" y="204" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">10s default timeout</text>
+  <text x="970" y="222" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">No HTTP redirects</text>
+  <text x="970" y="240" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Captures first 1 KB</text>
+  <text x="970" y="258" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">of response body</text>
+  <text x="970" y="280" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">deliver queue (8x)</text>
+
+  <!-- Connectors top row -->
+  <line x1="276" y1="215" x2="336" y2="215" stroke="#52525B" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="584" y1="215" x2="644" y2="215" stroke="#52525B" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="892" y1="215" x2="952" y2="215" stroke="#52525B" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Outcome Branches -->
+  <rect x="48" y="380" width="330" height="140" rx="10" fill="#141418" stroke="#34D399" stroke-width="1"/>
+  <text x="68" y="410" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">HTTP 2xx -&gt; delivered</text>
+  <text x="68" y="434" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Calls recordAttempt() with status=delivered,</text>
+  <text x="68" y="452" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">attempts count, lastStatusCode, deliveredAt.</text>
+  <text x="68" y="486" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Visible in /v1/webhooks/:id/deliveries</text>
+
+  <rect x="435" y="380" width="330" height="140" rx="10" fill="#141418" stroke="#FBBF24" stroke-width="1"/>
+  <text x="455" y="410" fill="#FBBF24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">408 / 409 / 425 / 429 / 5xx / Timeout</text>
+  <text x="455" y="434" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Records pending attempt and throws error.</text>
+  <text x="455" y="452" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">BullMQ retries up to 8 times with</text>
+  <text x="455" y="470" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">exponential backoff (10s base delay).</text>
+  <text x="455" y="494" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Marks failed after attempt 8</text>
+
+  <rect x="822" y="380" width="330" height="140" rx="10" fill="#141418" stroke="#F87171" stroke-width="1"/>
+  <text x="842" y="410" fill="#F87171" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">Other 4xx / SSRF / Disabled -&gt; failed</text>
+  <text x="842" y="434" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Records status=failed and throws</text>
+  <text x="842" y="452" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">UnrecoverableError (no retries).</text>
+  <text x="842" y="486" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Copies job to dead-letter queue</text>
+
+  <!-- Routing Lines to Outcomes -->
+  <path d="M 1052 300 L 1052 340 L 213 340 L 213 380" fill="none" stroke="#34D399" stroke-width="1.5" marker-end="url(#arrow-emerald)"/>
+  <path d="M 1052 300 L 1052 340 L 600 340 L 600 380" fill="none" stroke="#FBBF24" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+  <path d="M 1052 300 L 1052 340 L 987 340 L 987 380" fill="none" stroke="#F87171" stroke-width="1.5" marker-end="url(#arrow-rose)"/>
+
+  <!-- Footer Note -->
+  <rect x="48" y="548" width="1104" height="40" rx="8" fill="#0E0E11" stroke="#232329" stroke-width="1"/>
+  <text x="68" y="572" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Receiver verification: timingSafeEqual(HMAC_SHA256(secret, `${t}.${body}`), v1) with default 300s timestamp tolerance</text>
+</svg>

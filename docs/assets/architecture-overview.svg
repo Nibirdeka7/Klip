@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#52525B"/>
+    </marker>
+    <marker id="arrow-light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#A1A1AA"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#34D399"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="8" y="8" width="1184" height="744" rx="16" fill="#09090B" stroke="#27272A" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="48" y="54" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" letter-spacing="0.04em">KLIP · SYSTEM ARCHITECTURE</text>
+  <text x="48" y="76" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12.5">Separated control plane (Express + Prisma + BullMQ) and direct-to-object-storage media data plane</text>
+
+  <!-- Zone 1: Client Layer -->
+  <rect x="48" y="106" width="250" height="580" rx="12" fill="#0E0E11" stroke="#232329" stroke-width="1"/>
+  <text x="68" y="132" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="0.08em">CLIENT SURFACE</text>
+
+  <!-- Browser / Next.js Card -->
+  <rect x="68" y="160" width="210" height="190" rx="10" fill="#1A1A20" stroke="#52525B" stroke-width="1"/>
+  <text x="86" y="190" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">Next.js 16 Studio</text>
+  <text x="86" y="210" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">App Router Web UI (:3000)</text>
+  <rect x="86" y="228" width="174" height="24" rx="5" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="96" y="244" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Resumable Uploader</text>
+  <rect x="86" y="260" width="174" height="24" rx="5" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="96" y="276" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">hls.js + VTT Scrubber</text>
+  <rect x="86" y="292" width="174" height="24" rx="5" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="96" y="308" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">SSE EventSource Hook</text>
+
+  <!-- API Consumer Card -->
+  <rect x="68" y="380" width="210" height="110" rx="10" fill="#141418" stroke="#2E2E36" stroke-width="1"/>
+  <text x="86" y="410" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">External API Clients</text>
+  <text x="86" y="430" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Server-to-server ingest</text>
+  <rect x="86" y="446" width="174" height="24" rx="5" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="96" y="462" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Bearer klip_... token</text>
+
+  <!-- Webhook Receiver Card -->
+  <rect x="68" y="520" width="210" height="140" rx="10" fill="#141418" stroke="#2E2E36" stroke-width="1"/>
+  <text x="86" y="550" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">Webhook Consumers</text>
+  <text x="86" y="570" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">HTTPS event endpoints</text>
+  <rect x="86" y="588" width="174" height="24" rx="5" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="96" y="604" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Klip-Signature (HMAC)</text>
+  <rect x="86" y="620" width="174" height="24" rx="5" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="96" y="636" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">SSRF Public IP Check</text>
+
+  <!-- Zone 2: Control Plane & State -->
+  <rect x="348" y="106" width="440" height="580" rx="12" fill="#0E0E11" stroke="#232329" stroke-width="1"/>
+  <text x="368" y="132" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="0.08em">CONTROL PLANE &amp; STATE</text>
+
+  <!-- Express API Card -->
+  <rect x="372" y="160" width="392" height="168" rx="10" fill="#1A1A20" stroke="#52525B" stroke-width="1"/>
+  <text x="392" y="190" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">Express 5 HTTP API (:4000)</text>
+  <text x="392" y="210" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Cookie session + API key auth, Zod validation, rate limits</text>
+  <rect x="392" y="228" width="170" height="24" rx="5" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="402" y="244" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">/api/auth/* &amp; /v1/me</text>
+  <rect x="574" y="228" width="170" height="24" rx="5" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="584" y="244" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">/v1/videos &amp; /v1/live</text>
+  <rect x="392" y="260" width="170" height="24" rx="5" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="402" y="276" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">/v1/webhooks &amp; keys</text>
+  <rect x="574" y="260" width="170" height="24" rx="5" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="584" y="276" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">/health /metrics /admin</text>
+  <text x="392" y="308" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Presigns multipart parts; never proxies video bytes</text>
+
+  <!-- PostgreSQL / Prisma Card -->
+  <rect x="372" y="366" width="186" height="146" rx="10" fill="#141418" stroke="#2E2E36" stroke-width="1"/>
+  <text x="388" y="394" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">PostgreSQL</text>
+  <text x="388" y="414" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Prisma ORM + Neon</text>
+  <text x="388" y="440" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">User, Session, ApiKey</text>
+  <text x="388" y="458" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Video, Rendition</text>
+  <text x="388" y="476" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Asset, VideoEvent</text>
+  <text x="388" y="494" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Webhook, Delivery</text>
+
+  <!-- Redis / BullMQ Card -->
+  <rect x="578" y="366" width="186" height="146" rx="10" fill="#141418" stroke="#2E2E36" stroke-width="1"/>
+  <text x="594" y="394" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">Redis + BullMQ</text>
+  <text x="594" y="414" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Queues, Limits, Live</text>
+  <text x="594" y="440" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">8 BullMQ Queues</text>
+  <text x="594" y="458" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">FlowProducer DAG</text>
+  <text x="594" y="476" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Fixed-Window Limiter</text>
+  <text x="594" y="494" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Pub/Sub Live Channels</text>
+
+  <!-- Observability & Maintenance Card -->
+  <rect x="372" y="544" width="392" height="116" rx="10" fill="#141418" stroke="#2E2E36" stroke-width="1"/>
+  <text x="392" y="572" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">Observability &amp; Housekeeping</text>
+  <text x="392" y="594" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Pino JSON logs, prom-client counters/histograms, Bull Board UI</text>
+  <rect x="392" y="612" width="168" height="26" rx="5" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="402" y="629" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">klip_http_* &amp; jobs_*</text>
+  <rect x="576" y="612" width="168" height="26" rx="5" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="586" y="629" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">stale-uploads (15m)</text>
+
+  <!-- Zone 3: Workers & Data Plane -->
+  <rect x="838" y="106" width="314" height="580" rx="12" fill="#0E0E11" stroke="#232329" stroke-width="1"/>
+  <text x="858" y="132" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="0.08em">WORKERS &amp; STORAGE DATA PLANE</text>
+
+  <!-- Storage R2 / S3 Card -->
+  <rect x="858" y="160" width="274" height="168" rx="10" fill="#1A1A20" stroke="#52525B" stroke-width="1"/>
+  <text x="876" y="190" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">S3 / Cloudflare R2 + CDN</text>
+  <text x="876" y="210" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Object storage &amp; public delivery</text>
+  <rect x="876" y="228" width="238" height="24" rx="5" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="886" y="244" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">sources/{id}/original.{ext}</text>
+  <rect x="876" y="260" width="238" height="24" rx="5" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="886" y="276" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">work/{id}/{rendition}.mp4</text>
+  <rect x="876" y="292" width="238" height="24" rx="5" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="886" y="308" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">public/videos/{id}/master.m3u8</text>
+
+  <!-- 5 Worker Processes Card -->
+  <rect x="858" y="366" width="274" height="294" rx="10" fill="#141418" stroke="#2E2E36" stroke-width="1"/>
+  <text x="876" y="394" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">5 Worker Processes</text>
+  <text x="876" y="414" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">FFmpeg + FFprobe + HTTP</text>
+
+  <rect x="876" y="432" width="238" height="34" rx="6" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="888" y="453" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">1. probe.ts (ffprobe)</text>
+
+  <rect x="876" y="474" width="238" height="34" rx="6" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="888" y="495" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">2. transcode.ts (libx264)</text>
+
+  <rect x="876" y="516" width="238" height="34" rx="6" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="888" y="537" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">3. thumbnail.ts (sprite/vtt)</text>
+
+  <rect x="876" y="558" width="238" height="34" rx="6" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="888" y="579" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">4. package.ts (fMP4 HLS)</text>
+
+  <rect x="876" y="600" width="238" height="34" rx="6" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="888" y="621" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">5. notify.ts (webhooks)</text>
+
+  <!-- Connectors -->
+  <!-- Studio -> Express API -->
+  <path d="M 278 214 L 372 214" fill="none" stroke="#52525B" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="292" y="202" width="66" height="22" rx="4" fill="#09090B" stroke="#27272A" stroke-width="1"/>
+  <text x="325" y="217" text-anchor="middle" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">REST</text>
+
+  <!-- Studio <- Express API (SSE) -->
+  <path d="M 372 278 L 278 278" fill="none" stroke="#A1A1AA" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-light)"/>
+  <rect x="292" y="266" width="66" height="22" rx="4" fill="#09090B" stroke="#27272A" stroke-width="1"/>
+  <text x="325" y="281" text-anchor="middle" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">SSE live</text>
+
+  <!-- External API -> Express API -->
+  <path d="M 278 435 L 325 435 L 325 246 L 372 246" fill="none" stroke="#52525B" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Browser Direct Upload & Playback to R2 -->
+  <path d="M 173 160 L 173 84 L 995 84 L 995 160" fill="none" stroke="#34D399" stroke-width="1.5" marker-end="url(#arrow-emerald)"/>
+  <rect x="475" y="72" width="250" height="22" rx="4" fill="#09090B" stroke="#27272A" stroke-width="1"/>
+  <text x="600" y="87" text-anchor="middle" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Direct PUT parts &amp; HLS GET playback</text>
+
+  <!-- Express API -> Postgres -->
+  <path d="M 465 328 L 465 366" fill="none" stroke="#52525B" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Express API -> Redis -->
+  <path d="M 671 328 L 671 366" fill="none" stroke="#52525B" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Express API -> R2 (Presign / Delete) -->
+  <path d="M 764 214 L 858 214" fill="none" stroke="#52525B" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="774" y="202" width="74" height="22" rx="4" fill="#09090B" stroke="#27272A" stroke-width="1"/>
+  <text x="811" y="217" text-anchor="middle" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Presign</text>
+
+  <!-- Redis <-> Workers -->
+  <path d="M 764 439 L 858 439" fill="none" stroke="#A1A1AA" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-light)"/>
+  <rect x="774" y="427" width="74" height="22" rx="4" fill="#09090B" stroke="#27272A" stroke-width="1"/>
+  <text x="811" y="442" text-anchor="middle" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">BullMQ</text>
+
+  <!-- Workers -> Postgres -->
+  <path d="M 858 530 L 810 530 L 810 348 L 515 348 L 515 366" fill="none" stroke="#52525B" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Workers <-> R2 -->
+  <path d="M 995 366 L 995 328" fill="none" stroke="#52525B" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Notify Worker -> Webhook Consumers -->
+  <path d="M 858 617 L 800 617 L 800 704 L 173 704 L 173 660" fill="none" stroke="#A1A1AA" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-light)"/>
+  <rect x="440" y="692" width="210" height="22" rx="4" fill="#09090B" stroke="#27272A" stroke-width="1"/>
+  <text x="545" y="707" text-anchor="middle" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Signed HTTPS POST (deliver)</text>
+
+  <!-- Legend -->
+  <g transform="translate(838, 704)">
+    <line x1="0" y1="6" x2="22" y2="6" stroke="#52525B" stroke-width="1.5"/>
+    <text x="28" y="10" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Sync API / DB</text>
+    <line x1="115" y1="6" x2="137" y2="6" stroke="#A1A1AA" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="143" y="10" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Async Event</text>
+    <line x1="224" y1="6" x2="246" y2="6" stroke="#34D399" stroke-width="1.5"/>
+    <text x="252" y="10" fill="#34D399" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Media Data</text>
+  </g>
+</svg>

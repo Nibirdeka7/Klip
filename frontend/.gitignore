@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Next.js & TypeScript artifacts
+.next/
+out/
+build/
+coverage/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment secrets (keep .env.example)
+.env
+.env*.local
+!.env.example
+
+# Logs & debug
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS files
+.DS_Store

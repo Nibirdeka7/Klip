@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#52525B"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#FBBF24"/>
+    </marker>
+    <marker id="arrow-light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#A1A1AA"/>
+    </marker>
+  </defs>
+
+  <rect x="8" y="8" width="1184" height="644" rx="16" fill="#09090B" stroke="#27272A" stroke-width="1"/>
+
+  <text x="48" y="52" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600" letter-spacing="0.04em">KLIP · BULLMQ TRANSCODING PIPELINE DAG</text>
+  <text x="48" y="74" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5">FlowProducer parent-child dependency graph: probe fans out transcode children + parallel thumbnail job into fMP4 HLS packaging</text>
+
+  <!-- Stage 1: Probe -->
+  <rect x="48" y="210" width="210" height="170" rx="10" fill="#1A1A20" stroke="#52525B" stroke-width="1"/>
+  <text x="66" y="238" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">STAGE 1 · PROBE</text>
+  <text x="66" y="262" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">probe.ts</text>
+  <text x="66" y="284" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">ffprobe presigned URL</text>
+  <text x="66" y="302" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">rotation, fps, codec</text>
+  <text x="66" y="320" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">planRenditions() + GOP</text>
+  <rect x="66" y="338" width="174" height="24" rx="5" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="76" y="354" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">progress: 1% -&gt; 5%</text>
+
+  <!-- FlowProducer Container -->
+  <rect x="318" y="114" width="270" height="350" rx="12" fill="#0E0E11" stroke="#232329" stroke-width="1"/>
+  <text x="336" y="140" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">STAGE 2 · FLOW CHILDREN</text>
+  <text x="336" y="158" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">transcode.ts (libx264, AAC, +faststart)</text>
+
+  <rect x="338" y="176" width="230" height="44" rx="8" fill="#141418" stroke="#2E2E36" stroke-width="1"/>
+  <text x="354" y="196" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">1080p · 5000 kbps</text>
+  <text x="354" y="212" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">work/{id}/1080p.mp4</text>
+
+  <rect x="338" y="228" width="230" height="44" rx="8" fill="#141418" stroke="#2E2E36" stroke-width="1"/>
+  <text x="354" y="248" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">720p · 2800 kbps</text>
+  <text x="354" y="264" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">work/{id}/720p.mp4</text>
+
+  <rect x="338" y="280" width="230" height="44" rx="8" fill="#141418" stroke="#2E2E36" stroke-width="1"/>
+  <text x="354" y="300" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">480p · 1400 kbps</text>
+  <text x="354" y="316" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">work/{id}/480p.mp4</text>
+
+  <rect x="338" y="332" width="230" height="44" rx="8" fill="#141418" stroke="#2E2E36" stroke-width="1"/>
+  <text x="354" y="352" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">360p / 240p (max 4)</text>
+  <text x="354" y="368" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">failParentOnFailure: true</text>
+
+  <rect x="338" y="390" width="230" height="54" rx="8" fill="#141418" stroke="#2E2E36" stroke-width="1"/>
+  <text x="354" y="412" fill="#FBBF24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Progress: 5% -&gt; 85%</text>
+  <text x="354" y="430" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Aligned GOP (2s keyframes)</text>
+
+  <!-- Parallel Thumbnail Job -->
+  <rect x="318" y="486" width="270" height="126" rx="10" fill="#141418" stroke="#2E2E36" stroke-width="1"/>
+  <text x="336" y="512" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">PARALLEL · THUMBNAIL</text>
+  <text x="336" y="534" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">thumbnail.ts (non-blocking)</text>
+  <text x="336" y="556" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">poster.jpg (10% seek)</text>
+  <text x="336" y="574" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">sprite.jpg (160px grid)</text>
+  <text x="336" y="592" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">sprite.vtt (#xywh cues)</text>
+
+  <!-- Stage 3: Package Parent -->
+  <rect x="650" y="190" width="246" height="210" rx="10" fill="#1A1A20" stroke="#52525B" stroke-width="1"/>
+  <text x="668" y="218" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">STAGE 3 · FLOW PARENT</text>
+  <text x="668" y="242" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">package.ts</text>
+  <text x="668" y="264" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">fMP4 HLS (-c copy)</text>
+  <text x="668" y="282" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">init.mp4 + seg_%05d.m4s</text>
+  <text x="668" y="300" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">measureBandwidth() +</text>
+  <text x="668" y="318" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">buildMasterPlaylist()</text>
+  <rect x="668" y="336" width="210" height="24" rx="5" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="678" y="352" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">status: ready (100%)</text>
+  <text x="668" y="382" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Cleans work/{id}/ unless kept</text>
+
+  <!-- Stage 4: Notify & Live -->
+  <rect x="954" y="190" width="198" height="210" rx="10" fill="#141418" stroke="#2E2E36" stroke-width="1"/>
+  <text x="972" y="218" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">STAGE 4 · EMIT</text>
+  <text x="972" y="242" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">notify.ts &amp; SSE</text>
+  <rect x="972" y="262" width="162" height="44" rx="6" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="982" y="281" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">video.ready</text>
+  <text x="982" y="297" fill="#71717A" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">deliver queue (8x)</text>
+  <rect x="972" y="318" width="162" height="44" rx="6" fill="#0E0E11" stroke="#2E2E36" stroke-width="1"/>
+  <text x="982" y="337" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Redis Pub/Sub</text>
+  <text x="982" y="353" fill="#71717A" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">GET /v1/live SSE</text>
+
+  <!-- Dead Letter Box -->
+  <rect x="650" y="486" width="502" height="126" rx="10" fill="#141418" stroke="#2E2E36" stroke-width="1"/>
+  <text x="668" y="514" fill="#F87171" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">FAILURE &amp; DEAD-LETTER PATH</text>
+  <text x="668" y="538" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="600">onFinalFailure -&gt; dead queue + failVideo()</text>
+  <text x="668" y="560" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">3 attempts (5s exponential backoff) or immediate UnrecoverableError</text>
+  <text x="668" y="582" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Moves video to status=failed and enqueues video.failed webhook</text>
+
+  <!-- Connectors -->
+  <path d="M 258 295 L 318 295" fill="none" stroke="#FBBF24" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+  <path d="M 258 340 L 288 340 L 288 549 L 318 549" fill="none" stroke="#A1A1AA" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-light)"/>
+  <path d="M 588 295 L 650 295" fill="none" stroke="#FBBF24" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+  <path d="M 896 295 L 954 295" fill="none" stroke="#34D399" stroke-width="1.5" marker-end="url(#arrow-emerald)"/>
+</svg>

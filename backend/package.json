@@ -1,0 +1,53 @@
+{
+  "name": "klip-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/index.ts",
+    "dev:probe": "tsx watch --env-file-if-exists=.env src/workers/probe.ts",
+    "dev:transcode": "tsx watch --env-file-if-exists=.env src/workers/transcode.ts",
+    "dev:package": "tsx watch --env-file-if-exists=.env src/workers/package.ts",
+    "dev:thumbnail": "tsx watch --env-file-if-exists=.env src/workers/thumbnail.ts",
+    "dev:notify": "tsx watch --env-file-if-exists=.env src/workers/notify.ts",
+    "dev:workers": "concurrently -n probe,transcode,package,thumb,notify \"npm run dev:probe\" \"npm run dev:transcode\" \"npm run dev:package\" \"npm run dev:thumbnail\" \"npm run dev:notify\"",
+    "build": "tsc -p tsconfig.json",
+    "start": "node --env-file-if-exists=.env dist/index.js",
+    "start:probe": "node --env-file-if-exists=.env dist/workers/probe.js",
+    "start:transcode": "node --env-file-if-exists=.env dist/workers/transcode.js",
+    "start:package": "node --env-file-if-exists=.env dist/workers/package.js",
+    "start:thumbnail": "node --env-file-if-exists=.env dist/workers/thumbnail.js",
+    "start:notify": "node --env-file-if-exists=.env dist/workers/notify.js",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:push": "prisma db push",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1169.0",
+    "@aws-sdk/s3-request-presigner": "^3.1169.0",
+    "@bull-board/api": "9.13.1",
+    "@bull-board/express": "9.13.1",
+    "@prisma/client": "^6.19.0",
+    "bullmq": "^6.7.6",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "ioredis": "^6.0.0",
+    "pino": "^10.4.0",
+    "prom-client": "^15.1.3",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.8",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.15.0",
+    "concurrently": "^10.1.0",
+    "prisma": "^6.19.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}
